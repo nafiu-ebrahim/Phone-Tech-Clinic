@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phone Tech Clinic – Fast, Reliable Repair in Binghamton, NY</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red:    '#C8102E',
+              darkred:'#9B0C22',
+              black:  '#111111',
+              dark:   '#1a1a1a',
+              card:   '#1e1e1e',
+              gold:   '#D4A742',
+              teal:   '#1B5E6E',
+              light:  '#F5F5F5',
+            }
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            body:    ['Barlow', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ── Base ── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', sans-serif; background: #111; color: #f0f0f0; overflow-x: hidden; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #111; }
+    ::-webkit-scrollbar-thumb { background: #C8102E; border-radius: 3px; }
+
+    /* ── Nav ── */
+    #navbar { transition: background .35s, box-shadow .35s; }
+    #navbar.scrolled { background: rgba(17,17,17,.97); box-shadow: 0 2px 24px rgba(200,16,46,.25); }
+
+    /* ── Hero ── */
+    .hero-bg {
+      background:
+        linear-gradient(135deg, rgba(17,17,17,.92) 0%, rgba(155,12,34,.7) 55%, rgba(17,17,17,.95) 100%),
+        url('https://images.unsplash.com/photo-1601972599720-36938d4ecd31?w=1600&q=80') center/cover no-repeat;
+      min-height: 100vh;
+    }
+    .hero-grid-overlay {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(200,16,46,.07) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(200,16,46,.07) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* ── Pulse ring ── */
+    @keyframes pulse-ring {
+      0%   { transform: scale(.9); box-shadow: 0 0 0 0 rgba(200,16,46,.6); }
+      70%  { transform: scale(1);  box-shadow: 0 0 0 20px rgba(200,16,46,0); }
+      100% { transform: scale(.9); box-shadow: 0 0 0 0 rgba(200,16,46,0); }
+    }
+    .pulse-btn { animation: pulse-ring 2.4s infinite; }
+
+    /* ── Float ── */
+    @keyframes float-y {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-12px); }
+    }
+    .float-anim { animation: float-y 4s ease-in-out infinite; }
+
+    /* ── Heartbeat line ── */
+    @keyframes dash {
+      to { stroke-dashoffset: 0; }
+    }
+    .ecg-line {
+      stroke-dasharray: 300;
+      stroke-dashoffset: 300;
+      animation: dash 2.5s linear infinite;
+    }
+
+    /* ── Counter ── */
+    @keyframes count-up { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    .stat-num { animation: count-up .6s ease both; }
+
+    /* ── Slide-in ── */
+    @keyframes slide-up {
+      from { opacity:0; transform:translateY(40px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .reveal { opacity:0; }
+    .reveal.visible { animation: slide-up .65s cubic-bezier(.22,1,.36,1) both; }
+
+    /* ── Card hover ── */
+    .service-card { transition: transform .3s, box-shadow .3s, border-color .3s; }
+    .service-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(200,16,46,.35);
+      border-color: #C8102E !important;
+    }
+
+    /* ── Buy card ── */
+    .buy-card { transition: transform .3s, box-shadow .3s; }
+    .buy-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(212,167,66,.3); }
+
+    /* ── Process step ── */
+    .step-line::after {
+      content:''; position:absolute; top:50%; left:100%;
+      width:100%; height:2px;
+      background: linear-gradient(90deg, #C8102E, transparent);
+    }
+
+    /* ── Testimonial ── */
+    .testimonial-card { transition: transform .3s, box-shadow .3s; }
+    .testimonial-card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(200,16,46,.2); }
+
+    /* ── Buttons ── */
+    .btn-red {
+      background: linear-gradient(135deg, #C8102E, #9B0C22);
+      border: 1px solid rgba(255,255,255,.15);
+      transition: transform .2s, box-shadow .2s, filter .2s;
+    }
+    .btn-red:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,16,46,.55); filter: brightness(1.1); }
+    .btn-outline {
+      border: 2px solid #D4A742;
+      transition: background .25s, color .25s, transform .2s, box-shadow .2s;
+    }
+    .btn-outline:hover { background:#D4A742; color:#111; transform:translateY(-2px); box-shadow:0 8px 24px rgba(212,167,66,.4); }
+
+    /* ── Gradient text ── */
+    .grad-text {
+      background: linear-gradient(135deg, #ffffff 30%, #D4A742 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .grad-red {
+      background: linear-gradient(135deg, #ff5566, #C8102E);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    /* ── Logo globe glow ── */
+    .logo-glow { filter: drop-shadow(0 0 12px rgba(200,16,46,.6)); }
+
+    /* ── Section divider ── */
+    .wave-divider svg { display:block; }
+
+    /* ── Map container ── */
+    .map-frame { border: 2px solid rgba(200,16,46,.4); border-radius: 12px; overflow:hidden; }
+
+    /* ── Badge ── */
+    .badge { animation: float-y 3s ease-in-out infinite; }
+
+    /* ── Noise overlay ── */
+    .noise::after {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+      opacity:.04;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ NAVBAR ═══════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-transparent">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 md:h-20">
+
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="relative w-10 h-10">
+          <!-- Mini logo SVG inspired by the stethoscope globe logo -->
+          <svg viewBox="0 0 40 40" class="w-10 h-10 logo-glow">
+            <circle cx="20" cy="20" r="19" fill="#111" stroke="#C8102E" stroke-width="1.5"/>
+            <path d="M20 4 Q32 12 32 20 Q32 28 20 36 Q8 28 8 20 Q8 12 20 4Z" fill="#1B1B1B"/>
+            <path d="M8 20 Q14 14 20 20 Q26 26 32 20" fill="none" stroke="#C8102E" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="2.5" fill="#D4A742"/>
+            <!-- tiny heartbeat line -->
+            <polyline points="10,20 13,20 15,15 17,25 19,18 21,22 23,20 30,20" fill="none" stroke="#C8102E" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <span class="font-display font-800 text-xl tracking-tight leading-none">
+          <span class="text-white">PhoneTech</span><span class="text-brand-red">Clinic</span>
+        </span>
+      </a>
+
+      <!-- Desktop nav links -->
+      <ul class="hidden md:flex items-center gap-8 font-display text-sm font-600 tracking-wider uppercase">
+        <li><a href="#services" class="text-gray-300 hover:text-brand-red transition-colors">Services</a></li>
+        <li><a href="#we-buy"   class="text-gray-300 hover:text-brand-red transition-colors">We Buy</a></li>
+        <li><a href="#process"  class="text-gray-300 hover:text-brand-red transition-colors">How It Works</a></li>
+        <li><a href="#reviews"  class="text-gray-300 hover:text-brand-red transition-colors">Reviews</a></li>
+        <li><a href="#contact"  class="text-gray-300 hover:text-brand-red transition-colors">Contact</a></li>
+      </ul>
+
+      <!-- CTA -->
+      <div class="flex items-center gap-3">
+        <a href="tel:+16076775868"
+           class="hidden sm:flex items-center gap-2 btn-outline font-display font-700 uppercase tracking-wide text-brand-gold px-4 py-2 rounded-lg text-sm">
+          <i class="fa-solid fa-phone-flip text-xs"></i> 607-677-5868
+        </a>
+        <a href="mailto:phonetechclinic1@gmail.com?subject=Free%20Quote%20Request"
+           class="btn-red font-display font-700 uppercase tracking-wide text-white px-4 py-2 rounded-lg text-sm">
+          Free Quote
+        </a>
+        <!-- mobile hamburger -->
+        <button id="menu-btn" class="md:hidden text-white p-2" aria-label="Menu">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-brand-dark border-t border-gray-800">
+    <ul class="flex flex-col gap-1 px-4 py-4 font-display font-600 text-sm uppercase tracking-wider">
+      <li><a href="#services" class="block py-2 text-gray-300 hover:text-brand-red transition-colors" onclick="closeMobile()">Services</a></li>
+      <li><a href="#we-buy"   class="block py-2 text-gray-300 hover:text-brand-red transition-colors" onclick="closeMobile()">We Buy</a></li>
+      <li><a href="#process"  class="block py-2 text-gray-300 hover:text-brand-red transition-colors" onclick="closeMobile()">How It Works</a></li>
+      <li><a href="#reviews"  class="block py-2 text-gray-300 hover:text-brand-red transition-colors" onclick="closeMobile()">Reviews</a></li>
+      <li><a href="#contact"  class="block py-2 text-gray-300 hover:text-brand-red transition-colors" onclick="closeMobile()">Contact</a></li>
+      <li class="pt-2 border-t border-gray-800">
+        <a href="tel:+16076775868" class="flex items-center gap-2 py-2 text-brand-gold"><i class="fa-solid fa-phone text-xs"></i> 607-677-5868</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════ HERO ═══════════════════════════════════════════ -->
+<section id="hero" class="hero-bg relative flex items-center overflow-hidden noise">
+  <div class="hero-grid-overlay"></div>
+
+  <!-- Decorative floating phone SVG -->
+  <div class="absolute right-0 top-0 bottom-0 w-1/2 hidden lg:flex items-center justify-center opacity-20 pointer-events-none">
+    <svg viewBox="0 0 260 500" class="w-72 float-anim" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="240" height="480" rx="36" fill="#222" stroke="#C8102E" stroke-width="2"/>
+      <rect x="20" y="20" width="220" height="460" rx="28" fill="#111"/>
+      <rect x="80" y="30" width="100" height="14" rx="7" fill="#333"/>
+      <circle cx="130" cy="455" r="20" fill="#222" stroke="#C8102E" stroke-width="1.5"/>
+      <!-- Screen shine -->
+      <rect x="30" y="54" width="200" height="380" rx="18" fill="#1a1a1a"/>
+      <line x1="50" y1="80" x2="80" y2="80" stroke="#C8102E" stroke-width="2" stroke-linecap="round"/>
+      <line x1="50" y1="100" x2="120" y2="100" stroke="#444" stroke-width="2" stroke-linecap="round"/>
+      <line x1="50" y1="120" x2="100" y2="120" stroke="#444" stroke-width="2" stroke-linecap="round"/>
+      <!-- ecg on screen -->
+      <polyline points="40,200 60,200 70,170 85,230 100,180 115,210 130,200 210,200"
+                fill="none" stroke="#C8102E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="ecg-line"/>
+    </svg>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 md:py-48 w-full">
+    <div class="max-w-2xl">
+
+      <!-- Tag -->
+      <div class="inline-flex items-center gap-2 bg-brand-red/20 border border-brand-red/40 rounded-full px-4 py-1.5 mb-6">
+        <span class="w-2 h-2 bg-brand-red rounded-full animate-ping"></span>
+        <span class="font-display text-xs font-600 uppercase tracking-widest text-brand-red">Binghamton's #1 Repair Shop</span>
+      </div>
+
+      <h1 class="font-display font-900 text-5xl sm:text-6xl md:text-7xl leading-none mb-6 grad-text">
+        FAST.<br/>RELIABLE.<br/>PHONE REPAIR.
+      </h1>
+
+      <p class="font-body text-gray-300 text-lg mb-10 max-w-xl leading-relaxed">
+        Screen cracked? Battery dead? Water damage? At <strong class="text-white">Phone Tech Clinic</strong> in Binghamton, we fix it right — fast. Walk-in welcome. Most repairs done same day.
+      </p>
+
+      <!-- Buttons -->
+      <div class="flex flex-wrap gap-4">
+        <a href="tel:+16076775868"
+           class="pulse-btn btn-red inline-flex items-center gap-3 font-display font-700 uppercase tracking-wider text-white text-lg px-8 py-4 rounded-xl">
+          <i class="fa-solid fa-phone-flip"></i> Call Now
+        </a>
+        <a href="mailto:phonetechclinic1@gmail.com?subject=Free%20Quote%20Request"
+           class="btn-outline inline-flex items-center gap-3 font-display font-700 uppercase tracking-wider text-brand-gold text-lg px-8 py-4 rounded-xl">
+          <i class="fa-solid fa-envelope"></i> Get a Free Quote
+        </a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="flex flex-wrap gap-8 mt-14">
+        <div>
+          <div class="font-display font-900 text-4xl grad-red stat-num">500+</div>
+          <div class="text-gray-400 text-sm font-body">Devices Repaired</div>
+        </div>
+        <div>
+          <div class="font-display font-900 text-4xl grad-red stat-num">1HR</div>
+          <div class="text-gray-400 text-sm font-body">Avg. Repair Time</div>
+        </div>
+        <div>
+          <div class="font-display font-900 text-4xl grad-red stat-num">100%</div>
+          <div class="text-gray-400 text-sm font-body">Satisfaction Guarantee</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom wave -->
+  <div class="wave-divider absolute bottom-0 left-0 right-0">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" class="w-full h-12 md:h-16">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#111111"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ LOGO SHOWCASE ═══════════════════════════════════ -->
+<section class="bg-brand-black py-16 relative overflow-hidden">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+
+    <!-- Logo blend -->
+    <div class="flex flex-col md:flex-row items-center justify-center gap-10 md:gap-16">
+      <!-- Stethoscope globe logo -->
+      <div class="relative badge">
+        <img src="/mnt/user-data/uploads/1776866253558_image.png"
+             alt="Phone Tech Clinic Logo"
+             class="w-40 h-40 object-contain logo-glow"
+             onerror="this.style.display='none'"/>
+      </div>
+
+      <div class="text-center md:text-left">
+        <h2 class="font-display font-900 text-4xl md:text-5xl grad-text uppercase leading-none mb-3">
+          Phone Tech Clinic
+        </h2>
+        <p class="font-body text-gray-400 text-base max-w-sm">
+          Your trusted tech doctors in Binghamton, NY — diagnosing and healing your devices since day one.
+        </p>
+        <div class="flex flex-wrap justify-center md:justify-start gap-3 mt-5">
+          <span class="bg-brand-red/20 border border-brand-red/30 rounded-full px-3 py-1 text-xs font-display font-600 uppercase tracking-wider text-brand-red">
+            <i class="fa-solid fa-shield-halved mr-1"></i> Warranty on Repairs
+          </span>
+          <span class="bg-brand-gold/10 border border-brand-gold/30 rounded-full px-3 py-1 text-xs font-display font-600 uppercase tracking-wider text-brand-gold">
+            <i class="fa-solid fa-star mr-1"></i> 5-Star Rated
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ SERVICES ════════════════════════════════════════ -->
+<section id="services" class="bg-[#111] py-24 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Heading -->
+    <div class="text-center mb-16 reveal">
+      <p class="font-display text-brand-red text-sm font-700 uppercase tracking-widest mb-2">What We Fix</p>
+      <h2 class="font-display font-900 text-5xl md:text-6xl text-white uppercase leading-none">
+        Our <span class="grad-red">Repair</span> Services
+      </h2>
+      <div class="w-20 h-1 bg-gradient-to-r from-brand-red to-transparent mx-auto mt-4"></div>
+    </div>
+
+    <!-- Service cards grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Card macro -->
+      <!-- Screen Repair -->
+      <div class="service-card bg-brand-card border border-gray-800 rounded-2xl p-8 reveal">
+        <div class="w-16 h-16 rounded-xl bg-brand-red/15 flex items-center justify-center mb-6">
+          <i class="fa-solid fa-mobile-screen text-2xl text-brand-red"></i>
+        </div>
+        <h3 class="font-display font-800 text-2xl text-white uppercase mb-3">Screen Repair</h3>
+        <p class="text-gray-400 font-body text-sm leading-relaxed">
+          Shattered or unresponsive? We replace screens for iPhones, Samsungs, and all major brands using OEM-quality parts — usually in under an hour.
+        </p>
+        <div class="mt-6 pt-4 border-t border-gray-800 flex items-center gap-2 text-brand-red text-xs font-display font-700 uppercase tracking-wide">
+          <i class="fa-solid fa-clock"></i> As Fast as 30 Min
+        </div>
+      </div>
+
+      <!-- Battery Replacement -->
+      <div class="service-card bg-brand-card border border-gray-800 rounded-2xl p-8 reveal">
+        <div class="w-16 h-16 rounded-xl bg-brand-red/15 flex items-center justify-center mb-6">
+          <i class="fa-solid fa-battery-half text-2xl text-brand-red"></i>
+        </div>
+        <h3 class="font-display font-800 text-2xl text-white uppercase mb-3">Battery Replacement</h3>
+        <p class="text-gray-400 font-body text-sm leading-relaxed">
+          Draining too fast or won't hold a charge? We swap in a fresh, high-capacity battery so you get all-day power again.
+        </p>
+        <div class="mt-6 pt-4 border-t border-gray-800 flex items-center gap-2 text-brand-red text-xs font-display font-700 uppercase tracking-wide">
+          <i class="fa-solid fa-bolt"></i> Quick Swap Service
+        </div>
+      </div>
+
+      <!-- Water Damage -->
+      <div class="service-card bg-brand-card border border-gray-800 rounded-2xl p-8 reveal">
+        <div class="w-16 h-16 rounded-xl bg-brand-red/15 flex items-center justify-center mb-6">
+          <i class="fa-solid fa-droplet-slash text-2xl text-brand-red"></i>
+        </div>
+        <h3 class="font-display font-800 text-2xl text-white uppercase mb-3">Water Damage</h3>
+        <p class="text-gray-400 font-body text-sm leading-relaxed">
+          Dropped in water? Don't panic. Our technicians clean corrosion, dry the board, and recover your device and data.
+        </p>
+        <div class="mt-6 pt-4 border-t border-gray-800 flex items-center gap-2 text-brand-red text-xs font-display font-700 uppercase tracking-wide">
+          <i class="fa-solid fa-wrench"></i> Data Recovery Possible
+        </div>
+      </div>
+
+      <!-- Charging Port -->
+      <div class="service-card bg-brand-card border border-gray-800 rounded-2xl p-8 reveal">
+        <div class="w-16 h-16 rounded-xl bg-brand-red/15 flex items-center justify-center mb-6">
+          <i class="fa-solid fa-plug text-2xl text-brand-red"></i>
+        </div>
+        <h3 class="font-display font-800 text-2xl text-white uppercase mb-3">Charging Port Repair</h3>
+        <p class="text-gray-400 font-body text-sm leading-relaxed">
+          Loose or broken charging port? We replace it precisely so your device charges reliably every time.
+        </p>
+        <div class="mt-6 pt-4 border-t border-gray-800 flex items-center gap-2 text-brand-red text-xs font-display font-700 uppercase tracking-wide">
+          <i class="fa-solid fa-check-circle"></i> All Ports Supported
+        </div>
+      </div>
+
+      <!-- Diagnostic Services -->
+      <div class="service-card bg-brand-card border border-gray-800 rounded-2xl p-8 reveal">
+        <div class="w-16 h-16 rounded-xl bg-brand-red/15 flex items-center justify-center mb-6">
+          <i class="fa-solid fa-stethoscope text-2xl text-brand-red"></i>
+        </div>
+        <h3 class="font-display font-800 text-2xl text-white uppercase mb-3">Diagnostic Services</h3>
+        <p class="text-gray-400 font-body text-sm leading-relaxed">
+          Not sure what's wrong? We run a full device diagnostic to identify the issue and give you a clear, honest quote — no surprises.
+        </p>
+        <div class="mt-6 pt-4 border-t border-gray-800 flex items-center gap-2 text-brand-red text-xs font-display font-700 uppercase tracking-wide">
+          <i class="fa-solid fa-magnifying-glass"></i> Free Diagnosis
+        </div>
+      </div>
+
+      <!-- More Repairs -->
+      <div class="service-card bg-gradient-to-br from-brand-red/20 to-brand-darkred/10 border border-brand-red/30 rounded-2xl p-8 reveal">
+        <div class="w-16 h-16 rounded-xl bg-brand-red/30 flex items-center justify-center mb-6">
+          <i class="fa-solid fa-screwdriver-wrench text-2xl text-brand-red"></i>
+        </div>
+        <h3 class="font-display font-800 text-2xl text-white uppercase mb-3">And Much More</h3>
+        <ul class="text-gray-300 font-body text-sm space-y-2">
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-red text-xs"></i> Camera repair</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-red text-xs"></i> Speaker / microphone fix</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-red text-xs"></i> Back glass replacement</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-red text-xs"></i> Tablet &amp; laptop repair</li>
+        </ul>
+        <a href="mailto:phonetechclinic1@gmail.com?subject=Repair%20Inquiry"
+           class="mt-6 btn-red inline-flex items-center gap-2 font-display font-700 uppercase tracking-wide text-white text-sm px-5 py-2.5 rounded-lg">
+          Ask About Your Device
+        </a>
+      </div>
+
+    </div><!-- /grid -->
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ WE BUY ══════════════════════════════════════════ -->
+<section id="we-buy" class="py-24 relative overflow-hidden"
+         style="background: linear-gradient(135deg, #9B0C22 0%, #C8102E 40%, #7a0918 100%);">
+
+  <!-- Background texture -->
+  <div class="absolute inset-0 opacity-10"
+       style="background-image: radial-gradient(circle at 20% 50%, #fff 1px, transparent 1px),
+                                 radial-gradient(circle at 80% 50%, #fff 1px, transparent 1px);
+              background-size: 40px 40px;">
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+      <!-- Text side -->
+      <div class="reveal">
+        <p class="font-display text-white/70 text-sm font-700 uppercase tracking-widest mb-3">Turn Your Device Into Cash</p>
+        <h2 class="font-display font-900 text-5xl md:text-6xl text-white uppercase leading-none mb-6">
+          We Buy Your<br/><span class="text-brand-gold">Old Devices</span>
+        </h2>
+        <p class="font-body text-white/80 text-lg leading-relaxed mb-8">
+          Selling or upgrading? We offer top dollar for used phones, tablets, and computers — working or not. Walk in, get a quote, walk out with cash.
+        </p>
+
+        <div class="grid grid-cols-3 gap-4 mb-8">
+          <div class="bg-white/10 backdrop-blur rounded-xl p-5 text-center buy-card">
+            <i class="fa-solid fa-mobile text-3xl text-brand-gold mb-3"></i>
+            <p class="font-display font-800 text-sm text-white uppercase tracking-wide">Phones</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur rounded-xl p-5 text-center buy-card">
+            <i class="fa-solid fa-tablet-screen-button text-3xl text-brand-gold mb-3"></i>
+            <p class="font-display font-800 text-sm text-white uppercase tracking-wide">Tablets</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur rounded-xl p-5 text-center buy-card">
+            <i class="fa-solid fa-laptop text-3xl text-brand-gold mb-3"></i>
+            <p class="font-display font-800 text-sm text-white uppercase tracking-wide">Computers</p>
+          </div>
+        </div>
+
+        <a href="tel:+16076775868"
+           class="inline-flex items-center gap-3 bg-brand-gold hover:bg-yellow-400 transition-colors font-display font-800 uppercase tracking-wider text-brand-black text-lg px-8 py-4 rounded-xl">
+          <i class="fa-solid fa-dollar-sign"></i> Get a Cash Offer Today
+        </a>
+      </div>
+
+      <!-- Image side — blend the existing flyer image -->
+      <div class="relative reveal flex justify-center">
+        <div class="relative w-72 md:w-80">
+          <!-- Outer glow ring -->
+          <div class="absolute -inset-4 rounded-3xl bg-brand-gold/20 blur-2xl"></div>
+          <!-- Flyer image blended -->
+          <img src="/mnt/user-data/uploads/Screenshot_2026-04-22_at_7_57_23_PM.png"
+               alt="We Buy Phones Tablets Computers"
+               class="relative rounded-2xl shadow-2xl w-full"
+               style="mix-blend-mode: luminosity; filter: saturate(1.3) contrast(1.05);"
+               onerror="this.style.display='none'"/>
+
+          <!-- overlay badge -->
+          <div class="absolute -top-4 -right-4 w-20 h-20 bg-brand-gold rounded-full flex flex-col items-center justify-center shadow-xl badge">
+            <span class="font-display font-900 text-brand-black text-xs uppercase leading-tight text-center">Top<br/>Dollar</span>
+            <i class="fa-solid fa-sack-dollar text-brand-black text-lg"></i>
+          </div>
+          <!-- phone number chip -->
+          <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-brand-black border border-brand-gold/40 rounded-full px-6 py-2 shadow-xl whitespace-nowrap">
+            <a href="tel:+16076775868" class="font-display font-800 text-brand-gold text-lg tracking-wider">607-677-5868</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ PROCESS ════════════════════════════════════════ -->
+<section id="process" class="bg-[#151515] py-24">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-16 reveal">
+      <p class="font-display text-brand-red text-sm font-700 uppercase tracking-widest mb-2">Simple &amp; Transparent</p>
+      <h2 class="font-display font-900 text-5xl md:text-6xl text-white uppercase leading-none">
+        How It <span class="grad-red">Works</span>
+      </h2>
+      <div class="w-20 h-1 bg-gradient-to-r from-brand-red to-transparent mx-auto mt-4"></div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 relative">
+      <!-- connecting line desktop -->
+      <div class="hidden md:block absolute top-16 left-1/6 right-1/6 h-0.5 bg-gradient-to-r from-brand-red via-brand-gold to-brand-red"></div>
+
+      <!-- Step 1 -->
+      <div class="relative text-center reveal">
+        <div class="w-32 h-32 rounded-full bg-gradient-to-br from-brand-red to-brand-darkred flex flex-col items-center justify-center mx-auto mb-6 shadow-xl shadow-brand-red/30">
+          <i class="fa-solid fa-store text-4xl text-white mb-1"></i>
+          <span class="font-display font-900 text-xs text-white/70 uppercase tracking-wider">Step 1</span>
+        </div>
+        <h3 class="font-display font-800 text-2xl text-white uppercase mb-3">Bring It In</h3>
+        <p class="text-gray-400 font-body text-sm leading-relaxed max-w-xs mx-auto">
+          Walk into our shop at 145 Washington St, Binghamton. No appointment needed — we're ready for you.
+        </p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="relative text-center reveal">
+        <div class="w-32 h-32 rounded-full bg-gradient-to-br from-brand-gold to-yellow-600 flex flex-col items-center justify-center mx-auto mb-6 shadow-xl shadow-brand-gold/30">
+          <i class="fa-solid fa-stethoscope text-4xl text-brand-black mb-1"></i>
+          <span class="font-display font-900 text-xs text-brand-black/70 uppercase tracking-wider">Step 2</span>
+        </div>
+        <h3 class="font-display font-800 text-2xl text-white uppercase mb-3">We Diagnose</h3>
+        <p class="text-gray-400 font-body text-sm leading-relaxed max-w-xs mx-auto">
+          Our technicians run a full diagnostic, identify the issue, and give you a clear price — zero hidden fees.
+        </p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="relative text-center reveal">
+        <div class="w-32 h-32 rounded-full bg-gradient-to-br from-brand-teal to-teal-800 flex flex-col items-center justify-center mx-auto mb-6 shadow-xl shadow-teal-900/50">
+          <i class="fa-solid fa-mobile-screen-button text-4xl text-white mb-1"></i>
+          <span class="font-display font-900 text-xs text-white/70 uppercase tracking-wider">Step 3</span>
+        </div>
+        <h3 class="font-display font-800 text-2xl text-white uppercase mb-3">Get It Back</h3>
+        <p class="text-gray-400 font-body text-sm leading-relaxed max-w-xs mx-auto">
+          Most repairs are done the same day. Pick up your device, good as new, with a warranty on parts and labor.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- CTA strip -->
+    <div class="mt-16 bg-brand-card border border-gray-800 rounded-2xl p-8 text-center reveal">
+      <p class="font-display font-800 text-2xl text-white mb-2">Ready to get your device fixed?</p>
+      <p class="text-gray-400 text-sm mb-6">Walk in or call ahead. We'll take care of the rest.</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="tel:+16076775868"
+           class="btn-red inline-flex items-center gap-2 font-display font-700 uppercase tracking-wide text-white px-6 py-3 rounded-xl">
+          <i class="fa-solid fa-phone"></i> Call 607-677-5868
+        </a>
+        <a href="https://maps.google.com/?q=145+Washington+Street+Binghamton+NY+13901" target="_blank"
+           class="btn-outline inline-flex items-center gap-2 font-display font-700 uppercase tracking-wide text-brand-gold px-6 py-3 rounded-xl">
+          <i class="fa-solid fa-location-dot"></i> Get Directions
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ STORE PHOTO STRIP ══════════════════════════════ -->
+<section class="bg-[#111] py-16 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-2 gap-8 items-center">
+
+      <!-- Store photo blended -->
+      <div class="relative reveal">
+        <div class="absolute -inset-2 rounded-2xl bg-gradient-to-r from-brand-red/30 to-brand-teal/20 blur-xl"></div>
+        <img src="/mnt/user-data/uploads/1776866232291_image.png"
+             alt="Phone Tech Clinic Store Interior"
+             class="relative rounded-2xl w-full object-cover shadow-2xl"
+             style="filter: saturate(1.1) contrast(1.05);"
+             onerror="this.style.display='none'"/>
+        <!-- teal overlay chip -->
+        <div class="absolute bottom-4 left-4 bg-brand-black/80 backdrop-blur border border-brand-gold/30 rounded-xl px-4 py-3">
+          <p class="font-display font-700 text-brand-gold text-sm uppercase tracking-wide">
+            <i class="fa-solid fa-map-marker-alt mr-1"></i> 145 Washington St, Binghamton NY
+          </p>
+        </div>
+      </div>
+
+      <!-- Text beside store photo -->
+      <div class="reveal">
+        <p class="font-display text-brand-red text-sm font-700 uppercase tracking-widest mb-3">Visit Our Shop</p>
+        <h2 class="font-display font-900 text-4xl md:text-5xl text-white uppercase leading-none mb-5">
+          A Clinic Built<br/>for Your <span class="text-brand-gold">Device</span>
+        </h2>
+        <p class="font-body text-gray-400 leading-relaxed mb-6">
+          Our clean, professional workspace is fully equipped with the latest repair tools and diagnostic equipment. When you walk through our doors, you're in good hands.
+        </p>
+
+        <!-- Feature list -->
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3 text-gray-300 text-sm font-body">
+            <i class="fa-solid fa-circle-check text-brand-red mt-0.5 flex-shrink-0"></i>
+            <span>Walk-in friendly — no appointment needed for most repairs</span>
+          </li>
+          <li class="flex items-start gap-3 text-gray-300 text-sm font-body">
+            <i class="fa-solid fa-circle-check text-brand-red mt-0.5 flex-shrink-0"></i>
+            <span>OEM and high-quality aftermarket parts used</span>
+          </li>
+          <li class="flex items-start gap-3 text-gray-300 text-sm font-body">
+            <i class="fa-solid fa-circle-check text-brand-red mt-0.5 flex-shrink-0"></i>
+            <span>Experienced, certified technicians on-site daily</span>
+          </li>
+          <li class="flex items-start gap-3 text-gray-300 text-sm font-body">
+            <i class="fa-solid fa-circle-check text-brand-red mt-0.5 flex-shrink-0"></i>
+            <span>Transparent pricing — you approve before we start</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ TESTIMONIALS ═══════════════════════════════════ -->
+<section id="reviews" class="bg-[#151515] py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-16 reveal">
+      <p class="font-display text-brand-red text-sm font-700 uppercase tracking-widest mb-2">Happy Customers</p>
+      <h2 class="font-display font-900 text-5xl md:text-6xl text-white uppercase leading-none">
+        What People <span class="grad-red">Say</span>
+      </h2>
+      <div class="w-20 h-1 bg-gradient-to-r from-brand-red to-transparent mx-auto mt-4"></div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Testimonial 1 -->
+      <div class="testimonial-card bg-brand-card border border-gray-800 rounded-2xl p-7 reveal">
+        <div class="flex gap-1 mb-4">
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+        </div>
+        <p class="text-gray-300 font-body text-sm leading-relaxed italic mb-5">
+          "My iPhone screen was completely shattered. They fixed it in about 45 minutes for a great price. Looks brand new. Couldn't be happier!"
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-brand-red/20 flex items-center justify-center font-display font-800 text-brand-red">J</div>
+          <div>
+            <p class="font-display font-700 text-white text-sm">Jessica M.</p>
+            <p class="text-gray-500 text-xs">Binghamton, NY</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="testimonial-card bg-brand-card border border-gray-800 rounded-2xl p-7 reveal">
+        <div class="flex gap-1 mb-4">
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+        </div>
+        <p class="text-gray-300 font-body text-sm leading-relaxed italic mb-5">
+          "Dropped my Samsung in the sink. They saved it! All my photos and data were safe. The team was honest about the cost and super fast."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-brand-gold/20 flex items-center justify-center font-display font-800 text-brand-gold">D</div>
+          <div>
+            <p class="font-display font-700 text-white text-sm">David R.</p>
+            <p class="text-gray-500 text-xs">Vestal, NY</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="testimonial-card bg-brand-card border border-gray-800 rounded-2xl p-7 reveal">
+        <div class="flex gap-1 mb-4">
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+        </div>
+        <p class="text-gray-300 font-body text-sm leading-relaxed italic mb-5">
+          "They bought my old iPad for a fair price. No haggling, no hassle — just cash on the spot. Will definitely sell to them again."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-teal-900/50 flex items-center justify-center font-display font-800 text-teal-400">T</div>
+          <div>
+            <p class="font-display font-700 text-white text-sm">Tanya K.</p>
+            <p class="text-gray-500 text-xs">Johnson City, NY</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 4 -->
+      <div class="testimonial-card bg-brand-card border border-gray-800 rounded-2xl p-7 reveal">
+        <div class="flex gap-1 mb-4">
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+          <i class="fa-solid fa-star-half-stroke text-brand-gold text-sm"></i>
+        </div>
+        <p class="text-gray-300 font-body text-sm leading-relaxed italic mb-5">
+          "Battery on my Google Pixel was dying within 3 hours. Phone Tech Clinic replaced it same-day. Now it lasts all day. Great service!"
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-brand-red/20 flex items-center justify-center font-display font-800 text-brand-red">M</div>
+          <div>
+            <p class="font-display font-700 text-white text-sm">Marcus B.</p>
+            <p class="text-gray-500 text-xs">Endicott, NY</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 5 -->
+      <div class="testimonial-card bg-brand-card border border-gray-800 rounded-2xl p-7 reveal">
+        <div class="flex gap-1 mb-4">
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+          <i class="fa-solid fa-star text-brand-gold text-sm"></i>
+        </div>
+        <p class="text-gray-300 font-body text-sm leading-relaxed italic mb-5">
+          "These guys are the real deal. Honest pricing, fast turnaround, and they actually explain what happened to your device. 10/10 recommend."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-brand-gold/20 flex items-center justify-center font-display font-800 text-brand-gold">A</div>
+          <div>
+            <p class="font-display font-700 text-white text-sm">Ashley W.</p>
+            <p class="text-gray-500 text-xs">Binghamton, NY</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 6 -->
+      <div class="testimonial-card bg-gradient-to-br from-brand-red/10 to-transparent border border-brand-red/20 rounded-2xl p-7 flex flex-col items-center justify-center text-center reveal">
+        <i class="fa-brands fa-google text-4xl text-brand-gold mb-4"></i>
+        <p class="font-display font-800 text-3xl text-white mb-1">4.9 / 5</p>
+        <p class="text-gray-400 text-sm font-body mb-4">Based on Google Reviews</p>
+        <div class="flex gap-1 justify-center mb-5">
+          <i class="fa-solid fa-star text-brand-gold"></i>
+          <i class="fa-solid fa-star text-brand-gold"></i>
+          <i class="fa-solid fa-star text-brand-gold"></i>
+          <i class="fa-solid fa-star text-brand-gold"></i>
+          <i class="fa-solid fa-star text-brand-gold"></i>
+        </div>
+        <a href="https://www.google.com/maps/search/Phone+Tech+Clinic+Binghamton" target="_blank"
+           class="btn-red font-display font-700 uppercase tracking-wide text-white text-sm px-5 py-2 rounded-lg">
+          Leave a Review
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ CONTACT ════════════════════════════════════════ -->
+<section id="contact" class="bg-[#111] py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-16 reveal">
+      <p class="font-display text-brand-red text-sm font-700 uppercase tracking-widest mb-2">Find Us</p>
+      <h2 class="font-display font-900 text-5xl md:text-6xl text-white uppercase leading-none">
+        Contact &amp; <span class="grad-red">Location</span>
+      </h2>
+      <div class="w-20 h-1 bg-gradient-to-r from-brand-red to-transparent mx-auto mt-4"></div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-10">
+
+      <!-- Contact info -->
+      <div class="space-y-6 reveal">
+
+        <div class="bg-brand-card border border-gray-800 rounded-2xl p-7">
+          <h3 class="font-display font-800 text-xl text-white uppercase mb-5">Get In Touch</h3>
+
+          <div class="space-y-5">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-brand-red/15 flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-location-dot text-brand-red text-lg"></i>
+              </div>
+              <div>
+                <p class="font-display font-700 text-white text-sm uppercase tracking-wide mb-0.5">Address</p>
+                <p class="text-gray-400 text-sm font-body">145 Washington Street<br/>Binghamton, NY 13901<br/>United States</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-brand-red/15 flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-phone-flip text-brand-red text-lg"></i>
+              </div>
+              <div>
+                <p class="font-display font-700 text-white text-sm uppercase tracking-wide mb-0.5">Phone</p>
+                <a href="tel:+16076775868" class="text-brand-gold hover:text-yellow-300 transition-colors text-lg font-display font-800">
+                  +1 607-677-5868
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-brand-red/15 flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-envelope text-brand-red text-lg"></i>
+              </div>
+              <div>
+                <p class="font-display font-700 text-white text-sm uppercase tracking-wide mb-0.5">Email</p>
+                <a href="mailto:phonetechclinic1@gmail.com" class="text-brand-gold hover:text-yellow-300 transition-colors font-body text-sm break-all">
+                  phonetechclinic1@gmail.com
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-brand-red/15 flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-clock text-brand-red text-lg"></i>
+              </div>
+              <div>
+                <p class="font-display font-700 text-white text-sm uppercase tracking-wide mb-0.5">Hours</p>
+                <div class="text-gray-400 text-sm font-body space-y-0.5">
+                  <p>Mon–Fri: 9:00 AM – 7:00 PM</p>
+                  <p>Saturday: 10:00 AM – 6:00 PM</p>
+                  <p>Sunday: 11:00 AM – 4:00 PM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action buttons -->
+          <div class="flex flex-wrap gap-3 mt-6 pt-5 border-t border-gray-800">
+            <a href="tel:+16076775868"
+               class="btn-red flex-1 text-center inline-flex items-center justify-center gap-2 font-display font-700 uppercase tracking-wide text-white text-sm px-5 py-3 rounded-xl">
+              <i class="fa-solid fa-phone"></i> Call Now
+            </a>
+            <a href="mailto:phonetechclinic1@gmail.com?subject=Free%20Quote%20Request"
+               class="btn-outline flex-1 text-center inline-flex items-center justify-center gap-2 font-display font-700 uppercase tracking-wide text-brand-gold text-sm px-5 py-3 rounded-xl">
+              <i class="fa-solid fa-envelope"></i> Email Us
+            </a>
+          </div>
+        </div>
+
+        <!-- Social row -->
+        <div class="bg-brand-card border border-gray-800 rounded-2xl p-5 flex items-center gap-4">
+          <p class="font-display font-700 text-white text-sm uppercase tracking-wide">Follow Us:</p>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 rounded-xl bg-brand-red/15 hover:bg-brand-red/30 transition-colors flex items-center justify-center text-brand-red hover:text-white">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl bg-brand-red/15 hover:bg-brand-red/30 transition-colors flex items-center justify-center text-brand-red hover:text-white">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl bg-brand-red/15 hover:bg-brand-red/30 transition-colors flex items-center justify-center text-brand-red hover:text-white">
+              <i class="fa-brands fa-tiktok"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Google Map embed -->
+      <div class="map-frame reveal h-full min-h-[400px]">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2970.0!2d-75.9097!3d42.0987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89dac8e5fe888889%3A0x0!2s145+Washington+St%2C+Binghamton%2C+NY+13901!5e0!3m2!1sen!2sus!4v1234567890"
+          width="100%" height="100%" style="border:0; min-height:400px;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Phone Tech Clinic Location Map">
+        </iframe>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ FOOTER ═════════════════════════════════════════ -->
+<footer class="bg-brand-black border-t border-gray-900 pt-12 pb-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="grid md:grid-cols-3 gap-10 mb-10">
+
+      <!-- Brand col -->
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <img src="/mnt/user-data/uploads/1776866253558_image.png"
+               alt="Phone Tech Clinic Logo"
+               class="w-12 h-12 object-contain logo-glow"
+               onerror="this.style.display='none'"/>
+          <span class="font-display font-900 text-xl">
+            <span class="text-white">PhoneTech</span><span class="text-brand-red">Clinic</span>
+          </span>
+        </div>
+        <p class="text-gray-500 font-body text-sm leading-relaxed max-w-xs">
+          Binghamton's trusted mobile repair experts. Fast, honest, and affordable — every time.
+        </p>
+      </div>
+
+      <!-- Quick links -->
+      <div>
+        <h4 class="font-display font-800 text-white text-sm uppercase tracking-widest mb-4">Quick Links</h4>
+        <ul class="space-y-2 text-sm font-body">
+          <li><a href="#services" class="text-gray-500 hover:text-brand-red transition-colors">Repair Services</a></li>
+          <li><a href="#we-buy"   class="text-gray-500 hover:text-brand-red transition-colors">We Buy Devices</a></li>
+          <li><a href="#process"  class="text-gray-500 hover:text-brand-red transition-colors">How It Works</a></li>
+          <li><a href="#reviews"  class="text-gray-500 hover:text-brand-red transition-colors">Reviews</a></li>
+          <li><a href="#contact"  class="text-gray-500 hover:text-brand-red transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact col -->
+      <div>
+        <h4 class="font-display font-800 text-white text-sm uppercase tracking-widest mb-4">Contact Us</h4>
+        <div class="space-y-3 text-sm font-body text-gray-500">
+          <p class="flex items-start gap-2"><i class="fa-solid fa-location-dot text-brand-red mt-0.5 flex-shrink-0"></i>145 Washington St, Binghamton, NY 13901</p>
+          <p>
+            <a href="tel:+16076775868" class="flex items-center gap-2 hover:text-brand-gold transition-colors">
+              <i class="fa-solid fa-phone text-brand-red flex-shrink-0"></i> +1 607-677-5868
+            </a>
+          </p>
+          <p>
+            <a href="mailto:phonetechclinic1@gmail.com" class="flex items-center gap-2 hover:text-brand-gold transition-colors break-all">
+              <i class="fa-solid fa-envelope text-brand-red flex-shrink-0"></i> phonetechclinic1@gmail.com
+            </a>
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="border-t border-gray-900 pt-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-600 font-body">
+      <p>© 2025 Phone Tech Clinic. All rights reserved.</p>
+      <p>145 Washington St, Binghamton NY 13901 · <a href="tel:+16076775868" class="hover:text-brand-gold transition-colors">607-677-5868</a></p>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════ SCRIPTS ════════════════════════════════════════ -->
+<script>
+  /* ── Sticky navbar ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  /* ── Mobile menu toggle ── */
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+  function closeMobile() { mobileMenu.classList.add('hidden'); }
+
+  /* ── Scroll reveal ── */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationDelay = (i * 0.1) + 's';
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ── Active nav link on scroll ── */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.toggle('text-brand-red', link.getAttribute('href') === '#' + entry.target.id);
+          link.classList.toggle('text-gray-300', link.getAttribute('href') !== '#' + entry.target.id);
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => sectionObserver.observe(s));
+</script>
+
+</body>
+</html>
